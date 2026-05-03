@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-05-03T11:24:48.130988",
+  "pcap_file": "capture.pcap",
+  "suspicious_ips": ["185.220.101.45", "45.33.32.156"],
+  "port_scans": [
+    {"port": "22", "attempts": 145, "service": "SSH"},
+    {"port": "3389", "attempts": 87, "service": "RDP"},
+    {"port": "445", "attempts": 203, "service": "SMB"}
+  ],
+  "dns_queries": [
+    {"domain": "malware-c2.xyz", "src": "192.168.1.105"},
+    {"domain": "data-exfil.tk", "src": "192.168.1.110"}
+  ],
+  "large_transfers": [
+    {"ip": "185.220.101.45", "bytes": 1500000, "alert": "Possible data exfiltration"}
+  ],
+  "protocols": {
+    "TCP": 1523,
+    "UDP": 342,
+    "HTTP": 89,
+    "DNS": 145,
+    "SMB": 203
+  },
+  "top_talkers": [
+    {"ip": "185.220.101.45", "packets": 1523},
+    {"ip": "192.168.1.105", "packets": 342},
+    {"ip": "45.33.32.156", "packets": 287}
+  ],
+  "alerts": [
+    "Possible port scan on port 22 (SSH): 145 attempts",
+    "Possible port scan on port 3389 (RDP): 87 attempts",
+    "Possible port scan on port 445 (SMB): 203 attempts",
+    "Large transfer detected from 185.220.101.45: 1500000 bytes",
+    "Suspicious DNS query: malware-c2.xyz from 192.168.1.105",
+    "Suspicious DNS query: data-exfil.tk from 192.168.1.110"
+  ]
+}
